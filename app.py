@@ -1,21 +1,78 @@
 import streamlit as st
 import pickle
 
-model = pickle.load(open('gender_model.pkl', 'rb'))
 
-st.title("Gender Classification App")
+# Page configuration
+st.set_page_config(
+    page_title="Gender Classification",
+    page_icon="👤",
+    layout="centered"
+)
 
-long_hair = st.number_input("Long Hair")
-forehead_width = st.number_input("Forehead Width")
-forehead_height = st.number_input("Forehead Height")
-nose_wide = st.number_input("Nose Wide")
-nose_long = st.number_input("Nose Long")
-lips_thin = st.number_input("Lips Thin")
-distance_nose_lip = st.number_input("Distance Nose To Lip Long")
 
-if st.button("Predict"):
+# Load trained model
+@st.cache_resource
+def load_model():
+    with open("gender_model.pkl", "rb") as file:
+        return pickle.load(file)
 
-    prediction = model.predict([[
+
+model = load_model()
+
+
+# App title
+st.title("👤 Gender Classification App")
+st.write(
+    "Enter the required features below to get a prediction from the trained "
+    "Machine Learning model."
+)
+
+
+# Binary feature helper
+def binary_input(label):
+    value = st.selectbox(
+        label,
+        ["No", "Yes"]
+    )
+    return 1 if value == "Yes" else 0
+
+
+# Input section
+st.subheader("Enter Features")
+
+
+col1, col2 = st.columns(2)
+
+with col1:
+    long_hair = binary_input("Long Hair")
+    nose_wide = binary_input("Nose Wide")
+    nose_long = binary_input("Nose Long")
+    lips_thin = binary_input("Lips Thin")
+
+with col2:
+    forehead_width = st.number_input(
+        "Forehead Width (cm)",
+        min_value=0.0,
+        step=0.1,
+        format="%.1f"
+    )
+
+    forehead_height = st.number_input(
+        "Forehead Height (cm)",
+        min_value=0.0,
+        step=0.1,
+        format="%.1f"
+    )
+
+    distance_nose_lip = binary_input(
+        "Distance Nose to Lip Long"
+    )
+
+
+# Prediction
+if st.button("🔮 Predict", use_container_width=True):
+
+    input_data = [[
         long_hair,
         forehead_width,
         forehead_height,
@@ -23,6 +80,14 @@ if st.button("Predict"):
         nose_long,
         lips_thin,
         distance_nose_lip
-    ]])
+    ]]
+
+    prediction = model.predict(input_data)
 
     st.success(f"Prediction: {prediction[0]}")
+
+
+
+
+
+   
