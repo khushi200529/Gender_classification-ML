@@ -105,11 +105,14 @@ Three classification algorithms were evaluated:
 Logistic Regression
 Decision Tree Classifier
 Random Forest Classifier
+
 Model Comparison
-Model	Test Accuracy
-Logistic Regression	95.55%
-Decision Tree Classifier	94.90%
-Random Forest Classifier	95.75%
+| Model                    | Test Accuracy |
+| ------------------------ | ------------: |
+| Logistic Regression      |        95.55% |
+| Decision Tree Classifier |        94.90% |
+| Random Forest Classifier |    **95.75%** |
+
 
 Based on the test evaluation, Random Forest Classifier was selected as the final model.
 
@@ -136,10 +139,13 @@ Precision
 Recall
 F1-score
 Classification Report
+
 Classification Report
-Class	Precision	Recall	F1-Score
-Female	0.95	0.95	0.95
-Male	0.96	0.96	0.96
+| Class  | Precision | Recall | F1-Score |
+| ------ | --------: | -----: | -------: |
+| Female |      0.95 |   0.95 |     0.95 |
+| Male   |      0.96 |   0.96 |     0.96 |
+
 
 The overall test accuracy is approximately 95.75%.
 
@@ -147,14 +153,16 @@ The overall test accuracy is approximately 95.75%.
 
 Feature importance was analyzed using the trained Random Forest model.
 
-Feature	Importance
-lips_thin	0.2062
-nose_wide	0.2011
-nose_long	0.1867
-distance_nose_to_lip_long	0.1864
-forehead_width_cm	0.1199
-forehead_height_cm	0.0959
-long_hair	0.0040
+| Feature                     | Importance |
+| --------------------------- | ---------: |
+| `lips_thin`                 |     0.2062 |
+| `nose_wide`                 |     0.2011 |
+| `nose_long`                 |     0.1867 |
+| `distance_nose_to_lip_long` |     0.1864 |
+| `forehead_width_cm`         |     0.1199 |
+| `forehead_height_cm`        |     0.0959 |
+| `long_hair`                 |     0.0040 |
+
 
 🌐 Streamlit Application
 
@@ -185,18 +193,22 @@ Gender_classification-ML/
 ├── requirements.txt
 ├── gender-classification-app.png
 └── Readme.md
+
 File Description
-File	Description
-app.py	Streamlit application for making predictions
-gender_model.pkl	Trained Random Forest classification model
-genderclassifcation.ipynb	Data analysis, preprocessing, model training and evaluation
-requirements.txt	Required Python libraries
-gender-classification-app.png	Screenshot of the working Streamlit application
-Readme.md	Project documentation
+| File                            | Description                                                 |
+| ------------------------------- | ----------------------------------------------------------- |
+| `app.py`                        | Streamlit application for making predictions                |
+| `gender_model.pkl`              | Trained Random Forest classification model                  |
+| `genderclassifcation.ipynb`     | Data analysis, preprocessing, model training and evaluation |
+| `requirements.txt`              | Required Python libraries                                   |
+| `gender-classification-app.png` | Screenshot of the working Streamlit application             |
+| `Readme.md`                     | Project documentation                                       |
+
 
 🚀 How to Run Locally
 1. Clone the repository
 git clone https://github.com/khushi200529/Gender_classification-ML.git
+
 2. Open the project folder
 cd Gender_classification-ML
 3. Install dependencies
