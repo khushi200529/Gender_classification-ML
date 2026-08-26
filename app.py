@@ -23,31 +23,44 @@ model = load_model()
 # App title
 st.title("👤 Gender Classification App")
 st.write(
-    "Enter the required features below to get a prediction from the trained "
-    "Machine Learning model."
+    "Enter the required features below to get a prediction."
 )
-
-
-# Binary feature helper
-def binary_input(label):
-    value = st.selectbox(
-        label,
-        ["No", "Yes"]
-    )
-    return 1 if value == "Yes" else 0
 
 
 # Input section
 st.subheader("Enter Features")
 
-
 col1, col2 = st.columns(2)
 
 with col1:
-    long_hair = binary_input("Long Hair")
-    nose_wide = binary_input("Nose Wide")
-    nose_long = binary_input("Nose Long")
-    lips_thin = binary_input("Lips Thin")
+    long_hair = st.number_input(
+        "Long Hair (0 or 1)",
+        min_value=0,
+        max_value=1,
+        step=1
+    )
+
+    nose_wide = st.number_input(
+        "Nose Wide (0 or 1)",
+        min_value=0,
+        max_value=1,
+        step=1
+    )
+
+    nose_long = st.number_input(
+        "Nose Long (0 or 1)",
+        min_value=0,
+        max_value=1,
+        step=1
+    )
+
+    lips_thin = st.number_input(
+        "Lips Thin (0 or 1)",
+        min_value=0,
+        max_value=1,
+        step=1
+    )
+
 
 with col2:
     forehead_width = st.number_input(
@@ -64,8 +77,11 @@ with col2:
         format="%.1f"
     )
 
-    distance_nose_lip = binary_input(
-        "Distance Nose to Lip Long"
+    distance_nose_lip = st.number_input(
+        "Distance Nose to Lip Long (0 or 1)",
+        min_value=0,
+        max_value=1,
+        step=1
     )
 
 
