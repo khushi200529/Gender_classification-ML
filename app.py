@@ -2,7 +2,6 @@ import streamlit as st
 import pickle
 
 
-# Page configuration
 st.set_page_config(
     page_title="Gender Classification",
     page_icon="👤",
@@ -10,7 +9,6 @@ st.set_page_config(
 )
 
 
-# Load trained model
 @st.cache_resource
 def load_model():
     with open("gender_model.pkl", "rb") as file:
@@ -20,14 +18,10 @@ def load_model():
 model = load_model()
 
 
-# App title
 st.title("👤 Gender Classification App")
-st.write(
-    "Enter the required features below to get a prediction."
-)
+st.write("Enter the required features below to get a prediction.")
 
 
-# Input section
 st.subheader("Enter Features")
 
 col1, col2 = st.columns(2)
@@ -64,14 +58,14 @@ with col1:
 
 with col2:
     forehead_width = st.number_input(
-        "Forehead Width (cm)",
+        "Forehead Width",
         min_value=0.0,
         step=0.1,
         format="%.1f"
     )
 
     forehead_height = st.number_input(
-        "Forehead Height (cm)",
+        "Forehead Height",
         min_value=0.0,
         step=0.1,
         format="%.1f"
@@ -85,7 +79,6 @@ with col2:
     )
 
 
-# Prediction
 if st.button("🔮 Predict", use_container_width=True):
 
     input_data = [[
