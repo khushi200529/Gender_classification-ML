@@ -85,9 +85,3 @@ if st.button("🔮 Predict", use_container_width=True):
     prediction = model.predict(input_data)
 
     st.success(f"Prediction: {prediction[0]}")
-
-
-
-
-
-   
