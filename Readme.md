@@ -1,41 +1,48 @@
-#  Gender Classification using Machine Learning
+# 👤 Gender Classification using Machine Learning
 
-A Machine Learning classification project that predicts gender based on selected physical characteristics using a trained **Random Forest Classifier** and a **Streamlit** web application.
+A Machine Learning classification project that predicts gender based on selected physical characteristics using a Random Forest Classifier and a Streamlit web application.
 
-##  Project Overview
+## 📌 Project Overview
 
-The **Gender Classification** project uses Machine Learning classification algorithms to predict whether an input record belongs to the **Male** or **Female** class based on selected physical characteristics.
+The Gender Classification project uses Machine Learning classification algorithms to classify an input record into Male or Female based on selected physical characteristics.
 
-The project includes data preprocessing, exploratory data analysis, model training, comparison of multiple classification algorithms, model evaluation, feature importance analysis, and deployment through a Streamlit application.
+The project covers data preprocessing, exploratory data analysis, model training, comparison of multiple classification algorithms, model evaluation, feature importance analysis, and deployment through a Streamlit application.
 
-##  Objective
+## 🎯 Objective
 
-The main objective of this project is to build a classification model that can learn patterns from physical-characteristic data and classify new observations into the available target classes.
+The main objectives of this project are:
 
-## Dataset
+- Build a Machine Learning classification model.
+- Compare multiple classification algorithms.
+- Select the best-performing model.
+- Evaluate the model using appropriate classification metrics.
+- Save the trained model for future predictions.
+- Develop an interactive Streamlit application.
+
+## 📊 Dataset
 
 The dataset initially contains:
 
-* **5,001 rows**
-* **8 columns**
-* **7 input features**
-* **1 target variable — gender**
+- **5,001 rows**
+- **8 columns**
+- **7 input features**
+- **1 target variable**
 
-After removing **1,768 duplicate records**, the dataset contains **3,233 records** for model development.
+After removing **1,768 duplicate records**, the dataset contains **3,233 records**.
 
-##  Features Used
+## 🧩 Features Used
 
-The model uses the following seven features:
+The model uses the following seven input features:
 
-| Feature                     | Description                         |
-| --------------------------- | ----------------------------------- |
-| `long_hair`                 | Long hair indicator                 |
-| `forehead_width_cm`         | Forehead width                      |
-| `forehead_height_cm`        | Forehead height                     |
-| `nose_wide`                 | Nose width indicator                |
-| `nose_long`                 | Nose length indicator               |
-| `lips_thin`                 | Thin lips indicator                 |
-| `distance_nose_to_lip_long` | Distance from nose to lip indicator |
+| Feature | Description |
+|---|---|
+| `long_hair` | Long hair indicator (0 or 1) |
+| `forehead_width_cm` | Forehead width measurement |
+| `forehead_height_cm` | Forehead height measurement |
+| `nose_wide` | Nose width indicator (0 or 1) |
+| `nose_long` | Nose length indicator (0 or 1) |
+| `lips_thin` | Thin lips indicator (0 or 1) |
+| `distance_nose_to_lip_long` | Distance from nose to lip indicator (0 or 1) |
 
 ### Target Variable
 
@@ -43,15 +50,17 @@ The model uses the following seven features:
 
 The target contains two classes:
 
-* Male
-* Female
+- Male
+- Female
 
-##  Machine Learning Workflow
+## 🔄 Machine Learning Workflow
 
 ```text
 Dataset
    ↓
 Data Exploration
+   ↓
+Data Cleaning
    ↓
 Duplicate Removal
    ↓
@@ -65,206 +74,177 @@ Model Comparison
    ↓
 Model Evaluation
    ↓
-Feature Importance
+Feature Importance Analysis
    ↓
 Best Model Selection
    ↓
 Model Serialization
    ↓
 Streamlit Application
-```
 
-##  Data Preprocessing
+🧹 Data Preprocessing
 
-The dataset was explored and duplicate records were identified and removed.
+The dataset was explored and duplicate records were removed.
 
 The features were separated from the target variable:
 
-```text
 X → Input Features
-y → Gender Target
-```
+y → Target Variable
 
-The data was divided into training and testing sets using a **60:40 train-test split** with `random_state=1`.
+The dataset was divided into training and testing sets using a 60:40 train-test split with random_state=1.
 
 The resulting split contains:
 
-* Training samples: **1,939**
-* Testing samples: **1,294**
+Training samples: 1,939
+Testing samples: 1,294
 
-##  Algorithms Tested
+🤖 Algorithms Tested
 
-Multiple classification algorithms were evaluated during the project:
+Three classification algorithms were evaluated:
 
-1. Logistic Regression
-2. Decision Tree Classifier
-3. Random Forest Classifier
+Logistic Regression
+Decision Tree Classifier
+Random Forest Classifier
+Model Comparison
+Model	Test Accuracy
+Logistic Regression	95.55%
+Decision Tree Classifier	94.90%
+Random Forest Classifier	95.75%
 
-### Model Comparison
+Based on the test evaluation, Random Forest Classifier was selected as the final model.
 
-| Model               | Test Accuracy |
-| ------------------- | ------------: |
-| Logistic Regression |        95.55% |
-| Decision Tree       |        94.90% |
-| Random Forest       |    **95.75%** |
+🏆 Final Model
 
-Based on the executed test evaluation, **Random Forest Classifier** was selected as the final model.
+Algorithm: Random Forest Classifier
 
-##  Final Model
+Problem Type: Binary Classification
 
-**Random Forest Classifier**
+Test Accuracy: 95.75%
 
-The trained model achieved approximately:
+The trained model is saved as:
 
-### **95.75% Test Accuracy**
-
-The final trained model is saved as:
-
-```text
 gender_model.pkl
-```
 
-The model is loaded by the Streamlit application to make predictions on new input data.
+The saved model is loaded by the Streamlit application to make predictions on new input data.
 
-##  Model Evaluation
+📈 Model Evaluation
 
 The Random Forest model was evaluated using:
 
-* Accuracy
-* Precision
-* Recall
-* F1-score
-* Classification Report
+Accuracy
+Precision
+Recall
+F1-score
+Classification Report
+Classification Report
+Class	Precision	Recall	F1-Score
+Female	0.95	0.95	0.95
+Male	0.96	0.96	0.96
 
-The classification report showed approximately:
+The overall test accuracy is approximately 95.75%.
 
-| Class  | Precision | Recall | F1-Score |
-| ------ | --------: | -----: | -------: |
-| Female |      0.95 |   0.95 |     0.95 |
-| Male   |      0.96 |   0.96 |     0.96 |
+🔍 Feature Importance
 
-Overall test accuracy was approximately **96%**.
+Feature importance was analyzed using the trained Random Forest model.
 
-##  Feature Importance
+Feature	Importance
+lips_thin	0.2062
+nose_wide	0.2011
+nose_long	0.1867
+distance_nose_to_lip_long	0.1864
+forehead_width_cm	0.1199
+forehead_height_cm	0.0959
+long_hair	0.0040
 
-Random Forest feature importance was also analyzed to understand which features contributed more to the predictions.
+🌐 Streamlit Application
 
-The most important features in the trained model were:
+The trained model is integrated into an interactive Streamlit application.
 
-| Feature                     | Importance |
-| --------------------------- | ---------: |
-| `lips_thin`                 |     0.2062 |
-| `nose_wide`                 |     0.2011 |
-| `nose_long`                 |     0.1867 |
-| `distance_nose_to_lip_long` |     0.1864 |
-| `forehead_width_cm`         |     0.1199 |
-| `forehead_height_cm`        |     0.0959 |
-| `long_hair`                 |     0.0040 |
+The application allows the user to enter the required seven features and click the Predict button to receive the model's classification result.
 
-##  Streamlit Application
+📸 Application Preview
 
-The project includes a simple Streamlit web application.
+🛠️ Technologies Used
+Python
+Pandas
+NumPy
+Scikit-learn
+Matplotlib
+Seaborn
+Plotly
+Streamlit
+Pickle
+Jupyter Notebook
 
-The application loads the trained `gender_model.pkl` model and accepts the seven input features from the user.
-
-After clicking the **Predict** button, the application passes the input values to the trained model and displays the predicted class.
-
-##  Technologies Used
-
-* Python
-* Pandas
-* NumPy
-* Scikit-learn
-* Matplotlib
-* Seaborn
-* Plotly
-* Streamlit
-* Pickle
-* Jupyter Notebook
-
-##  Project Structure
-
-```text
+📁 Project Structure
 Gender_classification-ML/
 │
 ├── app.py
 ├── gender_model.pkl
 ├── genderclassifcation.ipynb
 ├── requirements.txt
+├── gender-classification-app.png
 └── Readme.md
-```
+File Description
+File	Description
+app.py	Streamlit application for making predictions
+gender_model.pkl	Trained Random Forest classification model
+genderclassifcation.ipynb	Data analysis, preprocessing, model training and evaluation
+requirements.txt	Required Python libraries
+gender-classification-app.png	Screenshot of the working Streamlit application
+Readme.md	Project documentation
 
-### File Description
-
-| File                        | Description                                                          |
-| --------------------------- | -------------------------------------------------------------------- |
-| `app.py`                    | Streamlit application for making predictions                         |
-| `gender_model.pkl`          | Trained Random Forest classification model                           |
-| `genderclassifcation.ipynb` | Complete data analysis, preprocessing, model training and evaluation |
-| `requirements.txt`          | Required Python libraries                                            |
-| `Readme.md`                 | Project documentation                                                |
-
-##  How to Run Locally
-
-### 1. Clone the repository
-
-```bash
+🚀 How to Run Locally
+1. Clone the repository
 git clone https://github.com/khushi200529/Gender_classification-ML.git
-```
-
-### 2. Open the project folder
-
-```bash
+2. Open the project folder
 cd Gender_classification-ML
-```
-
-### 3. Install dependencies
-
-```bash
+3. Install dependencies
 pip install -r requirements.txt
-```
-
-### 4. Run the Streamlit application
-
-```bash
+4. Run the Streamlit application
 streamlit run app.py
-```
 
 The application will open in your browser.
 
-##  Key Learnings
+📓 Jupyter Notebook
+
+The complete Machine Learning workflow is available in:
+
+genderclassifcation.ipynb
+
+The notebook contains the data analysis, preprocessing, model training, model comparison, evaluation and feature importance analysis.
+
+💡 Key Learnings
 
 Through this project, I worked with:
 
-* Data cleaning
-* Duplicate detection and removal
-* Exploratory Data Analysis
-* Feature-target separation
-* Train-test splitting
-* Classification algorithms
-* Model comparison
-* Model evaluation
-* Feature importance
-* Model serialization using Pickle
-* Streamlit application development
+Data cleaning
+Duplicate detection and removal
+Exploratory Data Analysis
+Feature and target separation
+Train-test splitting
+Classification algorithms
+Model comparison
+Model evaluation
+Feature importance
+Model serialization using Pickle
+Streamlit application development
 
-## Future Improvements
+🔮 Future Improvements
+Perform hyperparameter tuning.
+Use cross-validation for more robust evaluation.
+Improve the Streamlit user interface.
+Add interactive visualizations.
+Add confusion matrix visualization.
+Create a more robust preprocessing pipeline.
+Deploy the application online.
 
-* Perform hyperparameter tuning for the Random Forest model.
-* Use cross-validation for more robust model evaluation.
-* Improve the Streamlit user interface.
-* Add interactive visualizations.
-* Add confusion matrix visualization to the application.
-* Create a more robust preprocessing pipeline.
-* Deploy the application online.
-* Add additional evaluation metrics and model monitoring.
+⚠️ Disclaimer
 
-##  Disclaimer
+This project is intended for educational and demonstration purposes. Predictions are based on patterns learned from the dataset and should not be treated as a definitive determination of an individual's gender.
 
-This project is intended for **educational and demonstration purposes**. Predictions are based on patterns learned from the dataset and should not be treated as a definitive determination of an individual's gender.
+👩‍💻 Author
 
-## Author
+Khushi Shekhawat
 
-**Khushi Shekhawat**
-
-GitHub: [khushi200529](https://github.com/khushi200529)
+GitHub: https://github.com/khushi200529
